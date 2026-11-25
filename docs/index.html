@@ -3,18 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gemini-OS — Référentiel des Commandes &amp; Compétences</title>
-  <meta name="description" content="Documentation statique et explorateur interactif des commandes Gemini-OS invocables via @gemini-os.">
+  <title>Gemini-OS // CVNU-OS — Référentiel des Commandes</title>
+  <meta name="description" content="Catalogue interactif des commandes Gemini-OS invocables via @gemini-os /commande --flag.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
   <header class="site-header" role="banner">
     <div class="container header-inner">
       <div class="brand">
         <span class="brand-badge" aria-hidden="true">OS</span>
         <div>
-          <h1>Gemini-OS <span class="version-tag" id="sys-version">v1.0.0</span></h1>
-          <p class="subtitle">Référentiel des commandes synchronisées — Invocation <code>@gemini-os /commande --flag</code></p>
+          <h1>
+            <span id="sys-name">Gemini-OS // CVNU-OS</span>
+            <span class="version-tag" id="sys-version">v2.6.12</span>
+          </h1>
+          <p class="subtitle">
+            Nœud <strong id="sys-node">BAVENT-NODE [BN-01]</strong> — Invocation
+            <code>@gemini-os /commande --flag</code>
+          </p>
         </div>
       </div>
       <div class="header-stats" aria-live="polite">
@@ -23,25 +31,44 @@
     </div>
   </header>
 
-  <main class="container main-layout" role="main">
-    <section class="controls-panel" aria-label="Filtres et recherche de commandes">
-      <div class="search-box">
-        <label for="search-input">Rechercher une commande, un flag ou un rôle</label>
-        <input type="search" id="search-input" placeholder="Ex. /cvnu, --lite, ASCII, Drive..." autocomplete="off">
+  <main id="main-content" class="container main-layout" role="main">
+    <section class="controls-panel" aria-label="Recherche et filtres par domaine">
+      <div class="controls-top">
+        <div class="search-box">
+          <label for="search-input">Rechercher une commande, un alias, un flag ou un rôle</label>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Ex. /cvnu, /ascii_art, --audit, DSFR, TVA, Suno..."
+            autocomplete="off"
+          >
+        </div>
+        <div class="lang-filter">
+          <label for="lang-select">Langue</label>
+          <select id="lang-select">
+            <option value="ALL">Toutes (FR / EN)</option>
+            <option value="fr">Français (FR)</option>
+            <option value="en">Anglais (EN)</option>
+          </select>
+        </div>
       </div>
+
       <nav class="category-filters" id="category-filters" aria-label="Filtrer par catégorie">
         <button type="button" class="filter-btn active" data-category="ALL">Toutes</button>
       </nav>
     </section>
 
-    <section class="commands-grid" id="commands-grid" aria-label="Liste des commandes Gemini-OS" aria-live="polite">
+    <section class="commands-grid" id="commands-grid" aria-label="Catalogue des commandes" aria-live="polite">
       <p class="loading-msg">Chargement du registre <code>cmd.json</code>...</p>
     </section>
   </main>
 
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-inner">
-      <p>Source unique de vérité : <a href="cmd.json" target="_blank" rel="noopener">docs/cmd.json</a> — Mainteneur : <strong id="sys-maintainer">ia-local</strong></p>
+      <p>
+        Registre maître : <a href="cmd.json" target="_blank" rel="noopener">docs/cmd.json</a> —
+        Opérateur : <strong id="sys-operator">ia-local</strong>
+      </p>
       <p class="terminal-prompt">ia-local@gemini-os:~$ ready</p>
     </div>
   </footer>

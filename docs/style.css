@@ -6,6 +6,7 @@
   --primary: #000091;
   --primary-hover: #1212ff;
   --primary-light: #ececfe;
+  --badge-bg: #eef0f4;
   --border-color: #dddddd;
   --term-bg: #11161d;
   --term-fg: #4af626;
@@ -28,8 +29,23 @@ body {
   line-height: 1.5;
 }
 
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--primary);
+  color: #ffffff;
+  padding: 0.6rem 1rem;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
 .container {
-  max-width: 1140px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.25rem;
 }
@@ -59,46 +75,48 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   background-color: var(--primary);
   color: #ffffff;
   font-family: var(--font-mono);
   font-weight: 700;
   border-radius: var(--radius);
+  flex-shrink: 0;
 }
 
 .brand h1 {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   color: var(--primary);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
 }
 
 .version-tag {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-family: var(--font-mono);
   background-color: var(--primary-light);
   color: var(--primary);
-  padding: 0.15rem 0.5rem;
+  padding: 0.15rem 0.55rem;
   border-radius: 999px;
 }
 
 .subtitle {
-  margin: 0.2rem 0 0;
-  font-size: 0.9rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.88rem;
   color: var(--text-muted);
 }
 
 .header-stats {
   font-family: var(--font-mono);
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 700;
   background-color: var(--primary-light);
   color: var(--primary);
-  padding: 0.4rem 0.8rem;
+  padding: 0.45rem 0.85rem;
   border-radius: var(--radius);
 }
 
@@ -116,26 +134,44 @@ body {
   margin-bottom: 1.5rem;
 }
 
-.search-box label {
-  display: block;
-  font-weight: 600;
-  font-size: 0.9rem;
-  margin-bottom: 0.4rem;
+.controls-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: end;
 }
 
-.search-box input {
+@media (max-width: 640px) {
+  .controls-top {
+    grid-template-columns: 1fr;
+  }
+}
+
+.search-box label,
+.lang-filter label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-bottom: 0.35rem;
+}
+
+.search-box input,
+.lang-filter select {
   width: 100%;
-  padding: 0.65rem 0.9rem;
-  font-size: 1rem;
-  border: 1px solid #999999;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.95rem;
+  border: 1px solid #888888;
   border-radius: var(--radius);
   background-color: #ffffff;
   color: var(--text-main);
 }
 
-.search-box input:focus {
+.search-box input:focus,
+.lang-filter select:focus,
+.filter-btn:focus,
+.copy-btn:focus {
   outline: 2px solid var(--primary);
-  border-color: var(--primary);
+  outline-offset: 2px;
 }
 
 .category-filters {
@@ -149,9 +185,9 @@ body {
   border: 1px solid var(--primary);
   background-color: #ffffff;
   color: var(--primary);
-  padding: 0.35rem 0.8rem;
+  padding: 0.35rem 0.75rem;
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -166,7 +202,7 @@ body {
 /* Commands Grid */
 .commands-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 1.25rem;
 }
 
@@ -185,8 +221,15 @@ body {
 .cmd-header {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: flex-start;
   gap: 0.5rem;
+}
+
+.cmd-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .cmd-name {
@@ -197,25 +240,52 @@ body {
   margin: 0;
 }
 
-.cmd-category {
-  font-size: 0.75rem;
-  font-weight: 600;
+.alias-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  background-color: var(--badge-bg);
+  color: var(--text-muted);
+  padding: 0.12rem 0.45rem;
+  border-radius: 4px;
+}
+
+.badges-right {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.lang-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
   text-transform: uppercase;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  padding: 0.12rem 0.35rem;
+  border-radius: 3px;
+}
+
+.cmd-category {
+  font-size: 0.72rem;
+  font-weight: 600;
   background-color: var(--primary-light);
   color: var(--primary);
-  padding: 0.2rem 0.55rem;
+  padding: 0.18rem 0.5rem;
   border-radius: 4px;
 }
 
 .cmd-role {
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  color: var(--text-muted);
-  margin: 0.2rem 0 0;
+  color: var(--text-main);
+  margin: 0.35rem 0 0;
 }
 
-.cmd-summary {
-  font-size: 0.92rem;
+.cmd-context {
+  font-size: 0.88rem;
+  color: var(--text-muted);
   margin: 0;
 }
 
@@ -223,8 +293,8 @@ body {
   background-color: var(--term-bg);
   color: var(--term-fg);
   font-family: var(--font-mono);
-  font-size: 0.82rem;
-  padding: 0.6rem 0.75rem;
+  font-size: 0.8rem;
+  padding: 0.55rem 0.75rem;
   border-radius: 4px;
   display: flex;
   justify-content: space-between;
@@ -249,35 +319,53 @@ body {
   border-color: var(--primary);
 }
 
-.flags-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  border-top: 1px solid #eeeeee;
-  padding-top: 0.65rem;
+.flags-row {
   display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+  flex-wrap: wrap;
+  gap: 0.35rem;
 }
 
-.flags-list li {
-  font-size: 0.83rem;
-}
-
-.flag-code {
+.flag-chip {
   font-family: var(--font-mono);
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--primary);
   background-color: var(--primary-light);
-  padding: 0.1rem 0.35rem;
-  border-radius: 3px;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+}
+
+.tasks-details {
+  border-top: 1px solid #eeeeee;
+  padding-top: 0.55rem;
+  font-size: 0.84rem;
+}
+
+.tasks-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.tasks-details ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--text-main);
+}
+
+.tasks-details li {
+  margin-bottom: 0.3rem;
 }
 
 .cmd-footer {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--text-muted);
   border-top: 1px dashed var(--border-color);
   padding-top: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 
 /* Footer */

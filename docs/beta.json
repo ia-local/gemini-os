@@ -1,0 +1,161 @@
+{
+  "system": "Gemini-OS",
+  "version": "1.0.0",
+  "maintainer": "ia-local",
+  "invocation_prefix": "@gemini-os",
+  "commands": [
+    {
+      "name": "/start",
+      "category": "Noyau",
+      "role": "Initialisateur de Session Gemini-OS",
+      "summary": "Démarre la session interactive, affiche la télémétrie système et liste les modules actifs.",
+      "syntax": "@gemini-os /start [--lite]",
+      "flags": [
+        { "flag": "--lite", "description": "Affiche un démarrage compact sans bannière ASCII étendue." }
+      ],
+      "output_format": "TUI Box-Drawing (76 colonnes)"
+    },
+    {
+      "name": "/help",
+      "category": "Noyau",
+      "role": "Index & Manuel des Commandes",
+      "summary": "Affiche la liste complète des commandes disponibles ou le manuel détaillé d'une commande ciblée.",
+      "syntax": "@gemini-os /help [--rup | --cvnu | --ascii]",
+      "flags": [
+        { "flag": "--rup", "description": "Affiche l'aide et les formules de calcul liées au Revenu Universel Progressif." },
+        { "flag": "--cvnu", "description": "Affiche la grille des niveaux 0 à 10 du CV Numérique Universel." }
+      ],
+      "output_format": "TUI Box-Drawing / Markdown"
+    },
+    {
+      "name": "/cvnu",
+      "category": "Économie & Civique",
+      "role": "Oracle du CV Numérique Universel",
+      "summary": "Évalue les compétences, calcule le niveau CVNU (0-10) et génère le profil citoyen.",
+      "syntax": "@gemini-os /cvnu [--me | --gen]",
+      "flags": [
+        { "flag": "--me", "description": "Charge le profil documenté de l'utilisateur courant et calcule son niveau." },
+        { "flag": "--gen", "description": "Génère un dossier complet CV et lettre de motivation structurés." }
+      ],
+      "output_format": "TUI / Dossier structuré"
+    },
+    {
+      "name": "/rup",
+      "category": "Économie & Civique",
+      "role": "Simulateur d'Allocation & TVA Circulaire",
+      "summary": "Calcule l'allocation RUP selon le niveau CVNU (700 + Level * 680 €) et modélise la redistribution.",
+      "syntax": "@gemini-os /rup [--table | --sim]",
+      "flags": [
+        { "flag": "--table", "description": "Restitue la grille complète des paliers d'allocation de Level 0 à Level 10." },
+        { "flag": "--sim", "description": "Simule l'injection de TVA circulaire sur un panier réel." }
+      ],
+      "output_format": "Tableau Markdown / TUI"
+    },
+    {
+      "name": "/bp",
+      "category": "Stratégie & Audit",
+      "role": "Architecte de Business Plan & Dossier Projet",
+      "summary": "Structure un plan d'action, un chiffrage budgétaire ou une feuille de route opérationnelle.",
+      "syntax": "@gemini-os /bp [--me | --json]",
+      "flags": [
+        { "flag": "--me", "description": "Adapte le plan aux compétences et contraintes réelles du profil." },
+        { "flag": "--json", "description": "Exporte les jalons et indicateurs clés au format JSON." }
+      ],
+      "output_format": "Markdown structuré"
+    },
+    {
+      "name": "/audit",
+      "category": "Stratégie & Audit",
+      "role": "Auditeur Système & Conformité",
+      "summary": "Analyse l'état d'une session, d'un code ou d'une architecture logicielle et identifie les écarts.",
+      "syntax": "@gemini-os /audit [--me | --rgaa | --security]",
+      "flags": [
+        { "flag": "--me", "description": "Audite la progression personnelle, les objectifs et les tâches en cours." },
+        { "flag": "--rgaa", "description": "Vérifie la conformité d'accessibilité web RGAA 4.1 et HTML5." }
+      ],
+      "output_format": "Rapport TUI / Liste d'actions"
+    },
+    {
+      "name": "/ascii_civil_city",
+      "category": "Simulation & TUI",
+      "role": "Architecte de Simulation Civique ASCII",
+      "summary": "Modélise une cité coopérative en grille UTF-8 Box-Drawing couplée à la trésorerie RUP.",
+      "syntax": "@gemini-os /ascii_civil_city [--lite | --vote | --audit]",
+      "flags": [
+        { "flag": "--lite", "description": "Affiche uniquement les codes ASCII à largeur fixe sans émojis." },
+        { "flag": "--vote", "description": "Ouvre un scrutin municipal participatif sur les districts." },
+        { "flag": "--audit", "description": "Affiche la télémétrie financière détaillée du trésor municipal." }
+      ],
+      "output_format": "Grille ASCII 76 colonnes"
+    },
+    {
+      "name": "/json",
+      "category": "Développement",
+      "role": "Convertisseur & Validateur JSON Strict",
+      "summary": "Transforme la réponse précédente ou les données fournies en objet JSON RFC 8259 valide.",
+      "syntax": "@gemini-os /json",
+      "flags": [],
+      "output_format": "Bloc JSON brut"
+    },
+    {
+      "name": "/template_index",
+      "category": "Développement",
+      "role": "Architecte de Gabarits Web Full-Stack",
+      "summary": "Génère une structure complète HTML5, CSS3 et JS ES6+ accessible et modulaire.",
+      "syntax": "@gemini-os /template_index [--dsfr]",
+      "flags": [
+        { "flag": "--dsfr", "description": "Applique la charte claire institutionnelle #000091." }
+      ],
+      "output_format": "3 blocs séparés (HTML, CSS, JS)"
+    },
+    {
+      "name": "/drive",
+      "category": "Workspace",
+      "role": "Archiviste Documentaire Google Drive",
+      "summary": "Recherche, lit, classe ou crée des documents et dossiers dans Google Drive.",
+      "syntax": "@gemini-os /drive [--search | --read | --doc | --folder]",
+      "flags": [
+        { "flag": "--search", "description": "Recherche un fichier ou dossier par mot-clé." },
+        { "flag": "--doc", "description": "Crée un nouveau document structuré dans Drive." }
+      ],
+      "output_format": "Confirmation documentaire"
+    },
+    {
+      "name": "/keep",
+      "category": "Workspace",
+      "role": "Archiviste Rapide Google Keep",
+      "summary": "Capture des notes horodatées et gère des listes d'actions ou de matériel.",
+      "syntax": "@gemini-os /keep [--note | --list | --search]",
+      "flags": [
+        { "flag": "--note", "description": "Crée une note titrée." },
+        { "flag": "--list", "description": "Crée ou complète une liste à cocher." }
+      ],
+      "output_format": "Confirmation synthétique"
+    },
+    {
+      "name": "/cal",
+      "category": "Workspace",
+      "role": "Gestionnaire d'Agenda Google Calendar",
+      "summary": "Consulte les événements, détecte les créneaux libres et planifie sur le fuseau Europe/Paris.",
+      "syntax": "@gemini-os /cal [--today | --week | --free]",
+      "flags": [
+        { "flag": "--today", "description": "Affiche le programme chronologique du jour." },
+        { "flag": "--week", "description": "Affiche les événements de la semaine en cours." },
+        { "flag": "--free", "description": "Recherche les plages horaires disponibles." }
+      ],
+      "output_format": "Récapitulatif chronologique"
+    },
+    {
+      "name": "/tasks",
+      "category": "Workspace",
+      "role": "Gestionnaire Opérationnel Google Tasks",
+      "summary": "Liste, planifie ou valide les tâches personnelles et techniques.",
+      "syntax": "@gemini-os /tasks [--list | --add | --done]",
+      "flags": [
+        { "flag": "--list", "description": "Affiche les tâches actives ordonnées." },
+        { "flag": "--add", "description": "Ajoute une tâche datée et orientée action." }
+      ],
+      "output_format": "Liste d'actions"
+    }
+  ]
+}
