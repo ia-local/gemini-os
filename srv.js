@@ -359,8 +359,8 @@ Promise.all([ensureStorage(), loadServerCommandRegistry()]).then(([, regInfo]) =
   app.listen(PORT, () => {
     console.log(`╔════════════════════════════════════════════════════════════╗`);
     console.log(`║  CVNU-OS KERNEL SERVER // ACTIF SUR http://localhost:${PORT}  ║`);
-    console.log(`║  MODÈLE IA : ${MODEL_ID.padEnd(44)} ║`);
-    console.log(`║  REGISTRE  : ${`${regInfo.count} commandes (${regInfo.source})`.padEnd(44)} ║`);
+    console.log(`║  MODÈLE IA : ${MODEL_ID.padEnd(44)}  ║`);
+    console.log(`║  REGISTRE  : ${`${regInfo.count} commandes (${regInfo.source})`.padEnd(44)}  ║`);
     console.log(`╚════════════════════════════════════════════════════════════╝`);
   });
 });

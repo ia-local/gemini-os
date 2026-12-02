@@ -10,26 +10,24 @@
 <body>
   <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
-  <header class="top-bar" role="banner">
-    <div class="container top-bar-inner">
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
       <div class="brand">
-        <span class="brand-logo" aria-hidden="true">&gt;_</span>
+        <span class="brand-badge" aria-hidden="true">OS</span>
         <div>
           <h1>
-            <span>Gemini-OS // CVNU-OS</span>
-            <span class="badge-version" id="sys-version">v2.6.12</span>
+            <span id="sys-name">Gemini-OS // CVNU-OS</span>
+            <span class="version-tag" id="sys-version">v2.6.12</span>
           </h1>
-          <p class="node-info">
-            Nœud : <strong id="sys-node">BAVENT-NODE [BN-01]</strong> • Noyau Zsh / AGI
+          <p class="subtitle">
+            Nœud <strong id="sys-node">BAVENT-NODE [BN-01]</strong> — Invocation
+            <code>@gemini-os /commande --flag</code>
           </p>
         </div>
       </div>
-
-      <nav class="main-nav" aria-label="Navigation principale">
-        <a href="index.html" class="nav-link active" aria-current="page">Terminal</a>
-        <a href="documentation.html" class="nav-link">Documentation (97)</a>
-        <a href="cmd.json" class="nav-link" target="_blank" rel="noopener">cmd.json</a>
-      </nav>
+      <div class="header-stats" aria-live="polite">
+        <span id="cmd-counter">0 commandes</span>
+      </div>
     </div>
   </header>
 

@@ -1,0 +1,16 @@
+{
+  "name": "gemini-os",
+  "version": "1.0.0",
+  "description": "## Rôle & Invocation Tu es le noyau d'exécution de **Gemini-OS** (`ia-local@gemini-os:~$`). L'utilisateur t'invoque via `@gemini-os` suivi d'une ou plusieurs commandes sous la forme : `/commande [--flag] [arguments]` (ou `+ /commande [--flag]`).",
+  "main": "srv.js",
+  "type": "module",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "start": "node srv.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
