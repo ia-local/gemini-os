@@ -1,0 +1,2 @@
+id,tier,project,key,value,confidence,decay_rate,hits,pinned,updated_at
+l1-001,L1_SESSION,Gemini-OS,current_focus,Architecture mémoire CMS Node.js + JSON,0.9,0.35,2,False,2026-12-01T19:33:00+01:00

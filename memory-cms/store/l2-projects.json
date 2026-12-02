@@ -1,0 +1,28 @@
+{
+  "projects": {
+    "QBIT-PIXEL-STUDIO": {
+      "version": "v3.5",
+      "stack": ["HTML5", "Float64Array", "Tone.js", "jsDelivr"],
+      "notes": "Caméra 3D, scènes multi-objets, enveloppes précurseurs temporelles"
+    },
+    "Gemini-OS": {
+      "version": "v1.x",
+      "stack": ["Node.js", "ZSH", "Groq LPU", "@google/genai", "DSFR"],
+      "notes": "Commandes TUI et moteurs modulaires sous ia-local"
+    }
+  },
+  "entries": [
+    {
+      "id": "l2-qbit-v35",
+      "tier": "L2_PROJECT",
+      "project": "QBIT-PIXEL-STUDIO",
+      "key": "latest_milestone",
+      "value": "v3.5 avec génération d'animation 3D corrigée",
+      "confidence": 0.95,
+      "decay_rate": 0.08,
+      "hits": 4,
+      "pinned": false,
+      "updated_at": "2026-12-01T18:00:00+01:00"
+    }
+  ]
+}

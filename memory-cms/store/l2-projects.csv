@@ -1,0 +1,2 @@
+id,tier,project,key,value,confidence,decay_rate,hits,pinned,updated_at
+l2-qbit-v35,L2_PROJECT,QBIT-PIXEL-STUDIO,latest_milestone,v3.5 avec génération d'animation 3D corrigée,0.95,0.08,4,False,2026-12-01T18:00:00+01:00

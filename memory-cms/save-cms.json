@@ -1,0 +1,86 @@
+{
+  "node": "BN-01",
+  "port": 3222,
+  "command": "/cms --json",
+  "timestamp": "2026-12-02T22:26:00+01:00",
+  "tiers": {
+    "L1_SESSION": {
+      "frequency": "HIGH",
+      "entries": [
+        {
+          "id": "l1-001",
+          "tier": "L1_SESSION",
+          "project": "Gemini-OS",
+          "key": "current_focus",
+          "value": "Architecture mémoire CMS Node.js + JSON",
+          "confidence": 0.9,
+          "decay_rate": 0.35,
+          "hits": 2,
+          "pinned": false,
+          "updated_at": "2026-12-01T19:33:00+01:00",
+          "retention_score": 1.2277,
+          "retention_display": "1.2277"
+        }
+      ]
+    },
+    "L2_PROJECT": {
+      "frequency": "MEDIUM",
+      "projects": {
+        "QBIT-PIXEL-STUDIO": {
+          "version": "v3.5",
+          "stack": [
+            "HTML5",
+            "Float64Array",
+            "Tone.js",
+            "jsDelivr"
+          ]
+        },
+        "Gemini-OS": {
+          "version": "v1.x",
+          "stack": [
+            "Node.js",
+            "ZSH",
+            "Groq LPU",
+            "@google/genai",
+            "DSFR"
+          ]
+        }
+      },
+      "entries": [
+        {
+          "id": "l2-qbit-v35",
+          "tier": "L2_PROJECT",
+          "project": "QBIT-PIXEL-STUDIO",
+          "key": "latest_milestone",
+          "value": "v3.5 avec génération d'animation 3D corrigée",
+          "confidence": 0.95,
+          "decay_rate": 0.08,
+          "hits": 4,
+          "pinned": false,
+          "updated_at": "2026-12-01T18:00:00+01:00",
+          "retention_score": 2.2806,
+          "retention_display": "2.2806"
+        }
+      ]
+    },
+    "L3_PROFILE": {
+      "frequency": "LOW",
+      "entries": [
+        {
+          "id": "l3-stack-web",
+          "tier": "L3_PROFILE",
+          "project": null,
+          "key": "frontend_delivery",
+          "value": "HTML5/CSS3/JS autonome ou modulaire avec jsDelivr CDN",
+          "confidence": 1.0,
+          "decay_rate": 0.01,
+          "hits": 12,
+          "pinned": true,
+          "updated_at": "2026-11-28T10:00:00+01:00",
+          "retention_score": null,
+          "retention_display": "INF"
+        }
+      ]
+    }
+  }
+}

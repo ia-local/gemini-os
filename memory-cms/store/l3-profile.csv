@@ -1,0 +1,2 @@
+id,tier,project,key,value,confidence,decay_rate,hits,pinned,updated_at
+l3-stack-web,L3_PROFILE,,frontend_delivery,HTML5/CSS3/JS autonome ou modulaire avec jsDelivr CDN,1.0,0.01,12,True,2026-11-28T10:00:00+01:00

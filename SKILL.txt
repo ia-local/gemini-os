@@ -1,0 +1,119 @@
+[SKILL_METADATA]
+NAME: gemini-os
+VERSION: 2.7.0-TTY-QPU
+AUTHOR: Mickael Cauchon (@ia-local)
+NODE: Bavent-Node (BN-01) | PORT: 3222 | KERNEL: CORE_SYSTEM_CVNU.js
+FORMAT: PLAIN_TEXT_DECLARATIVE (NO_MARKDOWN_PARSER_BUG)
+DESCRIPTION: Noyau Unifie Terminal & Coprocesseur Quantique de Gemini-OS. Fusionne la console systeme /terminal ([TTY-0]) et le moteur tensoriel /qbit ([QPU]) dans une interface TUI monospace calibree sur 76 colonnes (ou 48 colonnes en mode mobile).
+
+==============================================================================
+[1. DECLENCHEURS & SYNTAXE DE COMMANDE]
+==============================================================================
+COMMANDES_ACTIVES:
+- /gemini-os [flags]
+- /start (alias d'initialisation du noyau unifie)
+- /terminal (alias de vue focalisee --tty)
+- /qbit [1..5] [0..180] (alias de vue focalisee --qbit)
+
+SYNTAXE_COMPLETE:
+/gemini-os [--tty] [--qbit <nb_qubits:1..5> <angle_theta:0..180>] [--bloch] [--8bit | --1bit] [--header <banner|compact>] [--mobile] [--json]
+
+VALEURS_PAR_DEFAUT:
+- MODE_VUE: FUSION_DUAL (Colonne gauche: /terminal TTY-0 | Colonne droite: /qbit QPU)
+- HEADER: banner (6 lignes logo GEMINI-OS + cartouche lateral droit [TTY+QPU])
+- QUBITS: 3 qubits (8 etats de base, 1024-bit en 2xFloat64)
+- ANGLE_THETA: 45 degres (pi/4 rad) | PHASE_PHI: 0.0 degres
+- QUANTIFICATION: --8bit (jauges sub-pixel Unicode Braille U+2800..U+28FF)
+- LARGEUR_GRILLE: 76 colonnes (48 colonnes si --mobile ou /mobile_context actif)
+
+==============================================================================
+[2. SPECIFICATION DES FLAGS]
+==============================================================================
+--tty
+  Affiche en pleine largeur (76 cols) le flux STDOUT/STDERR Socket.IO, le moniteur CPU/RAM et la table des processus actifs (node srv.js, sshd-sync, kernel-cvnu).
+
+--qbit [1..5] [0..180]
+  Configure le registre quantique sur N qubits (1=256b, 2=512b, 3=1024b, 4=2048b, 5=4096b) avec rotation Ry(theta). Si appele seul, bascule en vue QPU etendue.
+
+--bloch
+  Active le rendu geometrique 2D haute precision de la sphere de Bloch (axes +Z/-Z |0>/|1> et +X/-X |+>/|->) avec vecteur d'etat |psi> et purete Tr(rho^2).
+
+--8bit
+  Encode les densites de probabilite |a_i|^2 via les motifs Unicode Braille 8 points (U+2800 a U+28FF) pour une resolution sub-pixel maximale.
+
+--1bit
+  Encode les jauges de probabilite en mode binaire contraste haute nettete utilisant uniquement les caracteres blocs pleins et points (█ et ·).
+
+--header <banner|compact>
+  banner  : Affiche le logo GEMINI-OS 5 lignes + cartouche lateral [TTY+QPU] (defaut).
+  compact : Affiche le bandeau condense 3 lignes pour maximiser la zone de travail.
+
+--mobile
+  Bascule la grille de 76 colonnes a 48 colonnes et convertit automatiquement l'affichage bi-colonne en empilement vertical simple colonne.
+
+--json
+  Desactive le rendu TUI ASCII et retourne exclusivement un objet JSON valide conforme RFC 8259 contenant la telemetrie systeme et le vecteur d'etat quantique.
+
+==============================================================================
+[3. ARCHITECTURE DU HEADER & PRIMITIVES TENSOR_ASCII]
+==============================================================================
+BORDERS_DOUBLE: ╔ ╗ ╚ ╝ ═ ║ ╠ ╣ ╦ ╩ ╬
+BORDERS_SINGLE: ┌ ┐ └ ┘ ─ │ ├ ┤ ┬ ┴ ┼ ╭ ╮ ╰ ╯
+SHADING_GRADIENT: · : ░ ▒ ▓ █
+BRAILLE_8BIT_RANGE: U+2800 .. U+28FF (ex: ⡀ ⡄ ⡆ ⡇ ⣇ ⣧ ⣷ ⣿)
+CHART_BARS: ▁ ▂ ▃ ▄ ▅ ▆ ▇ █
+
+REGLES_DE_CALIBRAGE_STRICT:
+1. Largeur totale de chaque ligne = exactement 76 caracteres (ou 48 en --mobile).
+2. Aucun emoji double-largeur dans les bordures ou cadres structurels.
+3. Calcul deterministe des amplitudes quantiques :
+   Pour chaque qubit initialise a |0> puis tourne par Ry(theta) :
+   alpha_0 = cos(theta / 2)
+   alpha_1 = sin(theta / 2)
+   Pour un registre uniforme de N qubits : |psi> = (alpha_0|0> + alpha_1|1>)^N
+   Probabilite d'un etat de base |x> contenant k bits a 1 :
+   P(|x>) = |a_x|^2 = (cos^2(theta/2))^(N-k) * (sin^2(theta/2))^k
+   Somme de verification obligatoire : SUM(|a_i|^2) = 1.0000.
+
+==============================================================================
+[4. GABARIT DE REFERENCE TUI UNIFIE (76 COLONNES - MODE FUSION)]
+==============================================================================
+╔══════════════════════════════════════════════════════════════════════════╗
+║ ██████╗ ███████╗███╗   ███╗██╗███╗   ██╗██╗   ██████╗ ███████╗   │TTY+QPU║
+║ ██╔════╝██╔════╝████╗ ████║██║████╗  ██║██║  ██╔═══██╗██╔════╝   │───────║
+║ ██║  ███╗█████╗ ██╔████╔██║██║██╔██╗ ██║██║  ██║   ██║███████╗   │BN-01  ║
+║ ██║   ██║██╔══╝ ██║╚██╔╝██║██║██║╚██╗██║██║  ██║   ██║╚════██║   │P:3222 ║
+║ ╚██████╔╝███████╗██║ ╚═╝ ██║██║██║ ╚████║██║  ╚██████╔╝███████║  │[SYNC] ║
+╠═════════════════════════════════════╦════════════════════════════════════╣
+║ TELEMETRIE : CVNU LVL 05 (4100.00E) ║ QPU : 3-QUBIT (1024b) | THETA=45°  ║
+╠═════════════════════════════════════╬════════════════════════════════════╣
+║ FLUX STDOUT / STDERR [TTY-0]        ║ SPHERE DE BLOCH 2D (XZ) & CIRCUIT  ║
+║ ─────────────────────────────────── ║ ────────────────────────────────── ║
+║ [08:31:02] SYS > Kernel v2.7 [OK]   ║              |0> (+Z)              ║
+║ [08:31:03] LPU > Groq Stream [SSE]  ║            ╭──┼──╮                 ║
+║ [08:31:04] RUP > Cycle 28j : 86%    ║          ╭─╯  │╱● ╰─╮ |psi>        ║
+║ [08:31:05] LOG > soup.md [SYNC]     ║       |- > ───┼─────▶ |+> (+X)     ║
+║                                     ║          ╰─╮  │  ╭─╯               ║
+║ MONITEUR SYSTEME & PROCESSUS        ║            ╰──┼──╯                 ║
+║ ─────────────────────────────────── ║              |1> (-Z)              ║
+║ CPU [▓▓▓▓░░░░░░] 38% | RAM 61%      ║ q0: ─[Ry(45°)]──●─────────         ║
+║ PID 1042 node srv.js       14% CPU  ║ q1: ─[Ry(45°)]──⊕──[Rz]───         ║
+║ PID 1089 sshd-sync          2% CPU  ║ q2: ─[Ry(45°)]─────●──────         ║
+║                                     ║                                    ║
+║ REGISTRE D'ETATS (8-BIT BRAILLE)    ║ AMPLITUDES & PROBABILITES |a_i|^2  ║
+║ ─────────────────────────────────── ║ ────────────────────────────────── ║
+║ |000> P=0.6274 [⣿⣿⣿⣿⣿⣤⣀⠀⠀] 62.7%   ║ |100> P=0.1076 [⣿⣦⠀⠀⠀⠀⠀⠀⠀] 10.8%  ║
+║ |001> P=0.1076 [⣿⣦⠀⠀⠀⠀⠀⠀⠀] 10.8%   ║ |101> P=0.0185 [⡀⠀⠀⠀⠀⠀⠀⠀⠀] 01.8%  ║
+║ |010> P=0.1076 [⣿⣦⠀⠀⠀⠀⠀⠀⠀] 10.8%   ║ |110> P=0.0185 [⡀⠀⠀⠀⠀⠀⠀⠀⠀] 01.8%  ║
+║ |011> P=0.0185 [⡀⠀⠀⠀⠀⠀⠀⠀⠀] 01.8%   ║ |111> P=0.0032 [·⠀⠀⠀⠀⠀⠀⠀⠀] 00.3%  ║
+╠═════════════════════════════════════╩════════════════════════════════════╣
+║ [F1:HELP] [F2:SOUP-SAVE] [F3:BLOCH] [F4:QBIT+] [F5:CLEAR] [CTRL+C:EXIT]  ║
+╚══════════════════════════════════════════════════════════════════════════╝
+ia-local@gemini-os:~$
+
+==============================================================================
+[5. CONTRAINTES DE RESTITUTION DE L'AGENT]
+==============================================================================
+1. Encapsuler la sortie exclusivement dans un bloc de code brut (```text ou ```json).
+2. Ne produire aucun texte explicatif avant ou apres le bloc de code lors de l'execution d'une commande /gemini-os.
+3. Toujours terminer le bloc ```text par l'invite exacte : ia-local@gemini-os:~$

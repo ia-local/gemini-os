@@ -1,0 +1,26 @@
+{
+  "user": {
+    "name": "Mickael Cauchon",
+    "location": "Bavent, Calvados, France",
+    "environment": "ia-local (Node v20.20.0, ZSH, GitHub Pages)"
+  },
+  "preferences": {
+    "preferred_llm": ["groq-sdk", "@google/genai"],
+    "ui_compliance": ["DSFR", "RGAA 4.1.2"],
+    "default_tui_cols": 76
+  },
+  "entries": [
+    {
+      "id": "l3-stack-web",
+      "tier": "L3_PROFILE",
+      "project": null,
+      "key": "frontend_delivery",
+      "value": "HTML5/CSS3/JS autonome ou modulaire avec jsDelivr CDN",
+      "confidence": 1.0,
+      "decay_rate": 0.01,
+      "hits": 12,
+      "pinned": true,
+      "updated_at": "2026-11-28T10:00:00+01:00"
+    }
+  ]
+}

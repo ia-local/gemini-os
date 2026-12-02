@@ -1,0 +1,20 @@
+{
+  "session_id": "sess-2026-12-01-01",
+  "tui_cols": 76,
+  "active_project": "Gemini-OS",
+  "last_commands": ["/ascii", "/qbit"],
+  "entries": [
+    {
+      "id": "l1-001",
+      "tier": "L1_SESSION",
+      "project": "Gemini-OS",
+      "key": "current_focus",
+      "value": "Architecture mémoire CMS Node.js + JSON",
+      "confidence": 0.9,
+      "decay_rate": 0.35,
+      "hits": 2,
+      "pinned": false,
+      "updated_at": "2026-12-01T19:33:00+01:00"
+    }
+  ]
+}
