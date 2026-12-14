@@ -1,0 +1,75 @@
+{
+  "generated_at": "2026-12-14T14:53:40.726Z",
+  "source": "Gemini-OS CMS (L2_PROJECT) + Git/GitHub Pages Inspector",
+  "total_projects": 2,
+  "summary_counts": {
+    "deployed_pages": 0,
+    "ready_for_pages": 0,
+    "wip_or_github": 2
+  },
+  "projects": [
+    {
+      "id": "qbit-pixel-studio",
+      "title": "QBIT-PIXEL-STUDIO",
+      "summary": "v3.5 avec génération d'animation 3D corrigée",
+      "version": "v3.5",
+      "stack": [
+        "HTML5",
+        "Float64Array",
+        "Tone.js",
+        "jsDelivr"
+      ],
+      "status": "wip_local",
+      "status_label": "En cours en local — à pousser sur GitHub",
+      "repo_url": "https://github.com/ia-local/qbit-pixel-studio",
+      "pages_url": null,
+      "sync": {
+        "exists_locally": false,
+        "has_docs_folder": false,
+        "has_uncommitted_changes": false,
+        "unpushed_commits": 0
+      },
+      "cms_memory": {
+        "tier": "L2_PROJECT",
+        "last_milestone": "v3.5 avec génération d'animation 3D corrigée",
+        "confidence": 0.95,
+        "hits": 4,
+        "surprise": 0.1,
+        "updated_at": "2026-12-01T18:00:00+01:00"
+      },
+      "next_steps": []
+    },
+    {
+      "id": "gemini-os",
+      "title": "Gemini-OS",
+      "summary": "Prototype en cours de structuration.",
+      "version": "v1.x",
+      "stack": [
+        "Node.js",
+        "ZSH",
+        "Groq LPU",
+        "@google/genai",
+        "DSFR"
+      ],
+      "status": "wip_local",
+      "status_label": "En cours en local — à pousser sur GitHub",
+      "repo_url": "https://github.com/ia-local/gemini-os",
+      "pages_url": null,
+      "sync": {
+        "exists_locally": false,
+        "has_docs_folder": false,
+        "has_uncommitted_changes": false,
+        "unpushed_commits": 0
+      },
+      "cms_memory": {
+        "tier": "L2_PROJECT",
+        "last_milestone": null,
+        "confidence": 0.85,
+        "hits": 0,
+        "surprise": 0.1,
+        "updated_at": "2026-12-14T14:53:40.720Z"
+      },
+      "next_steps": []
+    }
+  ]
+}
