@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini OS v1.0 — Clean Home &amp; Sliding Drawer</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖥️</text></svg>">
+</head>
+<body>
+  <!-- 1. TOP STATUS BAR (40px) -->
+  <header class="top-bar" role="banner">
+    <div class="top-bar__left">
+      <button class="drawer-toggle-btn" id="btn-toggle-drawer" aria-expanded="false" aria-controls="left-drawer" title="Ouvrir/Fermer le menu glissant (Alt+M)">
+        <i data-lucide="panel-left" class="icon-sm"></i>
+        <span>Menu &amp; Registre</span>
+      </button>
+      <span class="sep">•</span>
+      <span class="gemini-logo" aria-hidden="true">✦</span>
+      <span class="os-title">Gemini OS v1.0</span>
+      <span class="sep">•</span>
+      <span class="workspace-tag">/home</span>
+    </div>
+
+    <div class="top-bar__center">
+      <div class="spotlight-box">
+        <i data-lucide="search" class="icon-xs"></i>
+        <input
+          type="text"
+          id="global-command-input"
+          placeholder="Exécuter /commande ou ouvrir une app... (Ctrl+K)"
+          aria-label="Barre de commande globale"
+        />
+        <kbd>Ctrl+K</kbd>
+      </div>
+    </div>
+
+    <div class="top-bar__right">
+      <span class="telemetry-badge" id="api-connection-pill"><i data-lucide="activity" class="icon-xs"></i> ONLINE</span>
+      <span class="telemetry-clock" id="system-clock">17:41</span>
+      <button class="icon-btn" id="btn-open-modal-sys" title="Architecture Fenêtres & Modale"><i data-lucide="layout-template" class="icon-xs"></i></button>
+    </div>
+  </header>
+
+  <!-- 2. TIROIR LATÉRAL GAUCHE GLISSANT (Slide Left -> Right) + PAGINATION OPTIMISÉE -->
+  <div class="drawer-overlay" id="drawer-overlay" hidden></div>
+  <aside class="left-drawer" id="left-drawer" aria-label="Menu glissant et pagination cmd.json">
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <div class="profile-avatar">IA</div>
+        <div>
+          <div class="profile-name">ia-local@BN-01</div>
+          <div class="profile-status"><span class="pulse-dot"></span><span>/Users/ia-local/.zshrc</span></div>
+        </div>
+      </div>
+      <button class="icon-btn" id="btn-close-drawer" aria-label="Fermer le panneau"><i data-lucide="x" class="icon-sm"></i></button>
+    </div>
+
+    <!-- Navigation rapide Applications -->
+    <div class="drawer-section">
+      <div class="drawer-section__title">Applications Système</div>
+      <nav class="drawer-nav">
+        <button class="drawer-nav__item" data-open-win="win-terminal"><i data-lucide="terminal"></i><span>Terminal .zshrc</span></button>
+        <button class="drawer-nav__item" data-open-win="win-intent"><i data-lucide="sparkles"></i><span>Intent Engine</span></button>
+        <button class="drawer-nav__item" data-open-win="win-dashboard"><i data-lucide="layout-dashboard"></i><span>Generative Canvas</span></button>
+        <button class="drawer-nav__item" data-open-win="win-orchestrator"><i data-lucide="git-fork"></i><span>Agents Orchestrator</span></button>
+        <button class="drawer-nav__item" data-open-win="win-context"><i data-lucide="folder-kanban"></i><span>Multimodal Context</span></button>
+      </nav>
+    </div>
+
+    <!-- Explorateur Paginé cmd.json intégré au tiroir glissant -->
+    <div class="drawer-section drawer-registry-section">
+      <div class="drawer-section__header">
+        <span class="drawer-section__title">Registre cmd.json (<span id="cmd-total-count">97</span>)</span>
+      </div>
+
+      <div class="drawer-filters">
+        <select id="registry-category-filter" class="os-select" aria-label="Filtrer par catégorie">
+          <option value="all">Toutes catégories</option>
+        </select>
+        <input type="search" id="registry-search-input" class="os-input-sm" placeholder="Rechercher /cmd..." />
+      </div>
+
+      <div class="drawer-cmd-list" id="registry-list"></div>
+
+      <!-- COMPOSANT DE PAGINATION OPTIMISÉ (/component_pagination) -->
+      <nav class="c-pagination" aria-label="Pagination des commandes" id="cmd-pagination"></nav>
+    </div>
+  </aside>
+
+  <!-- 3. DESKTOP CANVAS ÉPURÉ (/home) -->
+  <main class="desktop-canvas" id="desktop-canvas">
+    <!-- COUCHE ICÔNES DRAG & DROP DU BUREAU -->
+    <div class="desktop-icons-layer" id="desktop-icons-layer" aria-label="Icônes du bureau déplaçables">
+      <button class="desktop-icon" data-icon-id="icon-terminal" data-open-win="win-terminal" style="top: 24px; left: 24px;">
+        <div class="desktop-icon__badge badge-cyan"><i data-lucide="terminal-square"></i></div>
+        <span class="desktop-icon__label">Terminal .zshrc</span>
+      </button>
+
+      <button class="desktop-icon" data-icon-id="icon-intent" data-open-win="win-intent" style="top: 124px; left: 24px;">
+        <div class="desktop-icon__badge badge-indigo"><i data-lucide="sparkles"></i></div>
+        <span class="desktop-icon__label">Intent Engine</span>
+      </button>
+
+      <button class="desktop-icon" data-icon-id="icon-dashboard" data-open-win="win-dashboard" style="top: 224px; left: 24px;">
+        <div class="desktop-icon__badge badge-emerald"><i data-lucide="bar-chart-3"></i></div>
+        <span class="desktop-icon__label">KPI Canvas</span>
+      </button>
+
+      <button class="desktop-icon" data-icon-id="icon-orchestrator" data-open-win="win-orchestrator" style="top: 324px; left: 24px;">
+        <div class="desktop-icon__badge badge-amber"><i data-lucide="git-fork"></i></div>
+        <span class="desktop-icon__label">Orchestrator</span>
+      </button>
+
+      <button class="desktop-icon" data-icon-id="icon-context" data-open-win="win-context" style="top: 424px; left: 24px;">
+        <div class="desktop-icon__badge badge-purple"><i data-lucide="folder-kanban"></i></div>
+        <span class="desktop-icon__label">Context Files</span>
+      </button>
+
+      <button class="desktop-icon" data-icon-id="icon-modal-demo" data-action="modal-architecture" style="top: 524px; left: 24px;">
+        <div class="desktop-icon__badge badge-rose"><i data-lucide="app-window"></i></div>
+        <span class="desktop-icon__label">Modèle Fenêtres</span>
+      </button>
+    </div>
+
+    <!-- FENÊTRES OS (Masquées par défaut sur /home pour garder le bureau épuré) -->
+    <!-- FENÊTRE 1 : TERMINAL ASYNCHRONE /Users/ia-local/.zshrc -->
+    <section class="os-window win-terminal is-hidden" id="win-terminal" style="top: 44px; left: 160px; width: 660px; height: 450px; z-index: 40;">
+      <header class="win-header">
+        <div class="win-controls">
+          <button class="ctrl ctrl-close" data-win-action="close" title="Fermer"></button>
+          <button class="ctrl ctrl-min" data-win-action="minimize" title="Réduire"></button>
+          <button class="ctrl ctrl-max" data-win-action="maximize" title="Agrandir / Restaurer"></button>
+        </div>
+        <h2 class="win-title"><i data-lucide="terminal" class="icon-xs"></i> zsh — /Users/ia-local/.zshrc (Async cmd.json)</h2>
+        <button class="win-expand" data-win-action="maximize"><i data-lucide="maximize-2" class="icon-xs"></i></button>
+      </header>
+      <div class="win-body terminal-body">
+        <div class="terminal-output" id="terminal-output" role="log" aria-live="polite">
+          <div class="term-line term-sys">Gemini-OS Zsh Session — /Users/ia-local/.zshrc prêt.</div>
+          <div class="term-line term-muted">Tapez /help, /rup, /audit, cat ~/.zshrc ou cliquez une commande dans le menu glissant.</div>
+        </div>
+        <form class="terminal-input-row" id="zsh-terminal-form">
+          <span class="zsh-prompt">ia-local@gemini-os:~$</span>
+          <input type="text" id="zsh-terminal-input" autocomplete="off" spellcheck="false" placeholder="Saisissez /commande ou shell..." />
+          <button type="submit" class="btn-term-run">Exécuter</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FENÊTRE 2 : GEMINI INTENT ENGINE -->
+    <section class="os-window win-intent is-hidden" id="win-intent" style="top: 72px; left: 210px; width: 620px; height: 420px; z-index: 35;">
+      <header class="win-header">
+        <div class="win-controls">
+          <button class="ctrl ctrl-close" data-win-action="close"></button>
+          <button class="ctrl ctrl-min" data-win-action="minimize"></button>
+          <button class="ctrl ctrl-max" data-win-action="maximize"></button>
+        </div>
+        <h2 class="win-title"><i data-lucide="sparkles" class="icon-xs"></i> Gemini Intent Engine</h2>
+        <button class="win-expand" data-win-action="maximize"><i data-lucide="maximize-2" class="icon-xs"></i></button>
+      </header>
+      <div class="win-body intent-body">
+        <div class="user-bubble">
+          <div class="bubble-avatar">IA</div>
+          <p id="active-prompt-text">Analyze Q4 campaign performance across social channels and generate live KPI dashboard.</p>
+        </div>
+        <div class="agent-log-stream" id="agent-log-stream"></div>
+        <div class="code-card">
+          <div class="code-card__header">
+            <span id="code-filename">CampaignPerformance.tsx</span>
+            <button class="btn-copy" id="btn-copy-code"><i data-lucide="copy" class="icon-xs"></i> Copier</button>
+          </div>
+          <pre><code class="language-tsx" id="code-block"></code></pre>
+        </div>
+        <form class="prompt-composer" id="intent-prompt-form">
+          <input type="text" id="intent-prompt-input" placeholder="Lancer une orchestration multi-agents..." required />
+          <button type="submit" class="btn-send"><i data-lucide="send" class="icon-sm"></i></button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FENÊTRE 3 : GENERATIVE DASHBOARD -->
+    <section class="os-window win-dashboard is-hidden" id="win-dashboard" style="top: 96px; left: 260px; width: 580px; height: 360px; z-index: 30;">
+      <header class="win-header">
+        <div class="win-controls">
+          <button class="ctrl ctrl-close" data-win-action="close"></button>
+          <button class="ctrl ctrl-min" data-win-action="minimize"></button>
+          <button class="ctrl ctrl-max" data-win-action="maximize"></button>
+        </div>
+        <h2 class="win-title"><i data-lucide="bar-chart-3" class="icon-xs"></i> Generative UI Output - Adaptive Dashboard</h2>
+        <button class="win-expand" data-win-action="maximize"><i data-lucide="maximize-2" class="icon-xs"></i></button>
+      </header>
+      <div class="win-body dashboard-content">
+        <div class="kpi-row">
+          <div class="kpi-card"><span class="kpi-label">Q4 Revenue</span><div class="kpi-val"><strong id="kpi-revenue">$14.2M</strong> <span class="kpi-delta" id="kpi-revenue-delta">+24%</span></div></div>
+          <div class="kpi-card"><span class="kpi-label">Engagement</span><div class="kpi-val"><strong id="kpi-engagement">89.4k</strong></div></div>
+          <div class="kpi-card"><span class="kpi-label">Conversion</span><div class="kpi-val"><strong id="kpi-conversion">3.8%</strong></div></div>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-box"><h3>Monthly Growth</h3><canvas id="growthChart"></canvas></div>
+          <div class="chart-box"><h3>Sentiment &amp; Reach</h3><canvas id="sentimentChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FENÊTRE 4 : ORCHESTRATOR -->
+    <section class="os-window win-orchestrator is-hidden" id="win-orchestrator" style="top: 120px; left: 310px; width: 540px; height: 280px; z-index: 25;">
+      <header class="win-header">
+        <div class="win-controls">
+          <button class="ctrl ctrl-close" data-win-action="close"></button>
+          <button class="ctrl ctrl-min" data-win-action="minimize"></button>
+          <button class="ctrl ctrl-max" data-win-action="maximize"></button>
+        </div>
+        <h2 class="win-title"><i data-lucide="share-2" class="icon-xs"></i> Multi-Agent Network Orchestrator</h2>
+        <button class="win-expand" data-win-action="maximize"><i data-lucide="maximize-2" class="icon-xs"></i></button>
+      </header>
+      <div class="win-body orchestrator-body">
+        <svg class="orchestrator-svg" viewBox="0 0 520 195">
+          <path class="svg-edge" d="M 105 95 L 165 95" />
+          <path class="svg-edge" d="M 275 82 L 330 48" />
+          <path class="svg-edge" d="M 275 108 L 330 142" />
+          <g class="svg-node" transform="translate(10, 72)"><rect width="95" height="46" rx="8"/><text x="47" y="27" text-anchor="middle">Prompt Intent</text></g>
+          <g class="svg-node" transform="translate(168, 72)"><rect width="105" height="46" rx="8"/><text x="52" y="27" text-anchor="middle">Reasoning Core</text></g>
+          <g class="svg-node" transform="translate(332, 24)"><rect width="105" height="46" rx="8"/><text x="52" y="27" text-anchor="middle">Data Retrieval</text></g>
+          <g class="svg-node" transform="translate(332, 120)"><rect width="105" height="46" rx="8"/><text x="52" y="27" text-anchor="middle">UI Synthesis</text></g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- FENÊTRE 5 : MULTIMODAL CONTEXT -->
+    <section class="os-window win-context is-hidden" id="win-context" style="top: 150px; left: 360px; width: 540px; height: 240px; z-index: 22;">
+      <header class="win-header">
+        <div class="win-controls">
+          <button class="ctrl ctrl-close" data-win-action="close"></button>
+          <button class="ctrl ctrl-min" data-win-action="minimize"></button>
+          <button class="ctrl ctrl-max" data-win-action="maximize"></button>
+        </div>
+        <h2 class="win-title"><i data-lucide="layers" class="icon-xs"></i> Multimodal Context Stream</h2>
+        <span class="token-pill" id="token-counter">32k tokens</span>
+      </header>
+      <div class="win-body context-grid" id="context-files-grid"></div>
+    </section>
+  </main>
+
+  <!-- 4. DOCK FLOTTANT INFÉRIEUR -->
+  <footer class="bottom-dock" role="navigation" aria-label="Lanceurs rapides">
+    <button class="app-launcher" id="dock-btn-drawer" title="Ouvrir le menu glissant gauche">
+      <i data-lucide="panel-left"></i><span>Menu</span>
+    </button>
+    <div class="dock-divider"></div>
+    <button class="app-launcher" data-open-win="win-terminal"><i data-lucide="terminal-square"></i><span>Terminal</span><span class="dot-open"></span></button>
+    <button class="app-launcher" data-open-win="win-intent"><i data-lucide="cpu"></i><span>Intent</span><span class="dot-open"></span></button>
+    <button class="app-launcher" data-open-win="win-dashboard"><i data-lucide="bar-chart-2"></i><span>Canvas</span><span class="dot-open"></span></button>
+    <button class="app-launcher" data-open-win="win-orchestrator"><i data-lucide="bot"></i><span>Agents</span><span class="dot-open"></span></button>
+    <button class="app-launcher" data-open-win="win-context"><i data-lucide="folder"></i><span>Context</span><span class="dot-open"></span></button>
+    <div class="dock-divider"></div>
+    <button class="app-launcher" id="btn-reset-icons" title="Réaligner les icônes du bureau">
+      <i data-lucide="grid"></i><span>Grille</span>
+    </button>
+  </footer>
+
+  <!-- 5. COMPOSANT MODALE SYSTÈME (/component_modal — Illustration du modèle de fenêtres & inspection) -->
+  <div class="c-modal-backdrop" id="os-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="os-modal-title" hidden>
+    <div class="c-modal">
+      <header class="c-modal__header">
+        <h3 id="os-modal-title">Modèle d'Architecture des Fenêtres &amp; Modales</h3>
+        <button class="icon-btn" id="os-modal-close" aria-label="Fermer la modale"><i data-lucide="x" class="icon-sm"></i></button>
+      </header>
+      <div class="c-modal__body" id="os-modal-body"></div>
+      <footer class="c-modal__footer">
+        <button class="btn-secondary" id="os-modal-cancel">Fermer</button>
+        <button class="btn-primary" id="os-modal-exec">Exécuter dans le Terminal</button>
+      </footer>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-typescript.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-jsx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-tsx.min.js"></script>
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="./modules/file-explorer.js"></script>
+  <script type="module" src="./modules/cms-bridge.js"></script>
+  <script type="module" src="./modules/google-apps-dock.js"></script>
+<script type="module" src="./modules/calculator-app.js"></script>
+<script type="module" src="./modules/agent-chatroom.js"></script>
+<script type="module" src="./modules/orchestrator-ui.js"></script>
+</body>
+</html>

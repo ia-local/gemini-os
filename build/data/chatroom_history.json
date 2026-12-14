@@ -1,0 +1,185 @@
+[
+  {
+    "id": "MSG-BOOT-01",
+    "senderId": "system",
+    "senderName": "Noyau Chatroom v1.1",
+    "handle": "@system",
+    "badge": "SYS",
+    "accent": "#94a3b8",
+    "content": "Salon Multi-Agents initialisé. Mentionnez @architecte, @auditeur, @analyste_rup, @redacteur ou @all, ou lancez une commande /... (ex: /rup, /audit, /cms).",
+    "decisions": [],
+    "timestamp": "2026-12-12T11:11:09.971Z"
+  },
+  {
+    "id": "MSG-USR-1797073909675",
+    "senderId": "user",
+    "senderName": "ia-local",
+    "handle": "@ia-local",
+    "badge": "USER",
+    "accent": "#e2e8f0",
+    "content": "test",
+    "decisions": [],
+    "timestamp": "2026-12-12T11:11:49.675Z"
+  },
+  {
+    "id": "MSG-AGT-1797073909917-architecte",
+    "senderId": "architecte",
+    "senderName": "Architecte Système",
+    "handle": "@architecte",
+    "badge": "ARCH",
+    "accent": "#38bdf8",
+    "content": "Analyse structurelle sur \"test\" :\n• Découplage strict ESM entre modules backend (/api/v2/*) et ponts UI.\n• Calibration TUI maintenue à 76 colonnes (desktop) / 48 colonnes (mobile).\nDÉCISION : Isoler la logique métier de \"test\" dans un module dédié relié à /cms.",
+    "decisions": [
+      "Isoler la logique métier de \"test\" dans un module dédié relié à /cms."
+    ],
+    "timestamp": "2026-12-12T11:11:49.917Z"
+  },
+  {
+    "id": "MSG-AGT-1797073909954-analyste_rup",
+    "senderId": "analyste_rup",
+    "senderName": "Analyste RUP & CVNU",
+    "handle": "@analyste_rup",
+    "badge": "CVNU",
+    "accent": "#10b981",
+    "content": "Simulation CVNU / RUP pour \"test\" :\n• Barème de référence : Plancher 750 € (Niv.0) à Plafond 7 500 € (Niv.10) sur cycle de 28 jours.\n• Financement circulaire via Taxe IA (6.8 % à 10 %) sans création monétaire ex-nihilo.\nDÉCISION : Indexer le calcul budgétaire de \"test\" sur le cycle RUP de 28 jours.",
+    "decisions": [
+      "Indexer le calcul budgétaire de \"test\" sur le cycle RUP de 28 jours."
+    ],
+    "timestamp": "2026-12-12T11:11:49.954Z"
+  },
+  {
+    "id": "MSG-USR-1797073931135",
+    "senderId": "user",
+    "senderName": "ia-local",
+    "handle": "@ia-local",
+    "badge": "USER",
+    "accent": "#e2e8f0",
+    "content": "rédige un text 33 mots sur toi",
+    "decisions": [],
+    "timestamp": "2026-12-12T11:12:11.135Z"
+  },
+  {
+    "id": "MSG-AGT-1797073931211-architecte",
+    "senderId": "architecte",
+    "senderName": "Architecte Système",
+    "handle": "@architecte",
+    "badge": "ARCH",
+    "accent": "#38bdf8",
+    "content": "Analyse structurelle sur \"rédige un text 33 mots sur toi\" :\n• Découplage strict ESM entre modules backend (/api/v2/*) et ponts UI.\n• Calibration TUI maintenue à 76 colonnes (desktop) / 48 colonnes (mobile).\nDÉCISION : Isoler la logique métier de \"rédige un text 33 mots sur toi\" dans un module dédié relié à /cms.",
+    "decisions": [
+      "Isoler la logique métier de \"rédige un text 33 mots sur toi\" dans un module dédié relié à /cms."
+    ],
+    "timestamp": "2026-12-12T11:12:11.211Z"
+  },
+  {
+    "id": "MSG-AGT-1797073931334-analyste_rup",
+    "senderId": "analyste_rup",
+    "senderName": "Analyste RUP & CVNU",
+    "handle": "@analyste_rup",
+    "badge": "CVNU",
+    "accent": "#10b981",
+    "content": "Simulation CVNU / RUP pour \"rédige un text 33 mots sur toi\" :\n• Barème de référence : Plancher 750 € (Niv.0) à Plafond 7 500 € (Niv.10) sur cycle de 28 jours.\n• Financement circulaire via Taxe IA (6.8 % à 10 %) sans création monétaire ex-nihilo.\nDÉCISION : Indexer le calcul budgétaire de \"rédige un text 33 mots sur toi\" sur le cycle RUP de 28 jours.",
+    "decisions": [
+      "Indexer le calcul budgétaire de \"rédige un text 33 mots sur toi\" sur le cycle RUP de 28 jours."
+    ],
+    "timestamp": "2026-12-12T11:12:11.334Z"
+  },
+  {
+    "id": "MSG-USR-1797073939821",
+    "senderId": "user",
+    "senderName": "ia-local",
+    "handle": "@ia-local",
+    "badge": "USER",
+    "accent": "#e2e8f0",
+    "content": "ls",
+    "decisions": [],
+    "timestamp": "2026-12-12T11:12:19.821Z"
+  },
+  {
+    "id": "MSG-AGT-1797073939896-architecte",
+    "senderId": "architecte",
+    "senderName": "Architecte Système",
+    "handle": "@architecte",
+    "badge": "ARCH",
+    "accent": "#38bdf8",
+    "content": "Analyse structurelle sur \"ls\" :\n• Découplage strict ESM entre modules backend (/api/v2/*) et ponts UI.\n• Calibration TUI maintenue à 76 colonnes (desktop) / 48 colonnes (mobile).\nDÉCISION : Isoler la logique métier de \"ls\" dans un module dédié relié à /cms.",
+    "decisions": [
+      "Isoler la logique métier de \"ls\" dans un module dédié relié à /cms."
+    ],
+    "timestamp": "2026-12-12T11:12:19.896Z"
+  },
+  {
+    "id": "MSG-AGT-1797073939936-analyste_rup",
+    "senderId": "analyste_rup",
+    "senderName": "Analyste RUP & CVNU",
+    "handle": "@analyste_rup",
+    "badge": "CVNU",
+    "accent": "#10b981",
+    "content": "Simulation CVNU / RUP pour \"ls\" :\n• Barème de référence : Plancher 750 € (Niv.0) à Plafond 7 500 € (Niv.10) sur cycle de 28 jours.\n• Financement circulaire via Taxe IA (6.8 % à 10 %) sans création monétaire ex-nihilo.\nDÉCISION : Indexer le calcul budgétaire de \"ls\" sur le cycle RUP de 28 jours.",
+    "decisions": [
+      "Indexer le calcul budgétaire de \"ls\" sur le cycle RUP de 28 jours."
+    ],
+    "timestamp": "2026-12-12T11:12:19.936Z"
+  },
+  {
+    "id": "MSG-USR-1797074505179",
+    "senderId": "user",
+    "senderName": "ia-local",
+    "handle": "@ia-local",
+    "badge": "USER",
+    "accent": "#e2e8f0",
+    "content": "test",
+    "decisions": [],
+    "timestamp": "2026-12-12T11:21:45.179Z"
+  },
+  {
+    "id": "MSG-AGT-1797074505386-architecte",
+    "senderId": "architecte",
+    "senderName": "Architecte Système",
+    "handle": "@architecte",
+    "badge": "ARCH",
+    "accent": "#38bdf8",
+    "content": "Analyse structurelle sur \"test\" :\n• Découplage strict ESM entre modules backend (/api/v2/*) et ponts UI.\n• Calibration TUI maintenue à 76 colonnes (desktop) / 48 colonnes (mobile).\nDÉCISION : Isoler la logique métier de \"test\" dans un module dédié relié à /cms.",
+    "decisions": [
+      "Isoler la logique métier de \"test\" dans un module dédié relié à /cms."
+    ],
+    "timestamp": "2026-12-12T11:21:45.386Z"
+  },
+  {
+    "id": "MSG-AGT-1797074505420-analyste_rup",
+    "senderId": "analyste_rup",
+    "senderName": "Analyste RUP & CVNU",
+    "handle": "@analyste_rup",
+    "badge": "CVNU",
+    "accent": "#10b981",
+    "content": "Simulation CVNU / RUP pour \"test\" :\n• Barème de référence : Plancher 750 € (Niv.0) à Plafond 7 500 € (Niv.10) sur cycle de 28 jours.\n• Financement circulaire via Taxe IA (6.8 % à 10 %) sans création monétaire ex-nihilo.\nDÉCISION : Indexer le calcul budgétaire de \"test\" sur le cycle RUP de 28 jours.",
+    "decisions": [
+      "Indexer le calcul budgétaire de \"test\" sur le cycle RUP de 28 jours."
+    ],
+    "timestamp": "2026-12-12T11:21:45.420Z"
+  },
+  {
+    "id": "MSG-USR-1797165376380",
+    "senderId": "user",
+    "senderName": "ia-local",
+    "handle": "@ia-local",
+    "badge": "USER",
+    "accent": "#e2e8f0",
+    "content": "@architecte bonjour",
+    "decisions": [],
+    "timestamp": "2026-12-13T12:36:16.380Z"
+  },
+  {
+    "id": "MSG-AGT-1797165376744-architecte",
+    "senderId": "architecte",
+    "senderName": "Architecte Système",
+    "handle": "@architecte",
+    "badge": "ARCH",
+    "accent": "#38bdf8",
+    "content": "Analyse structurelle sur \"bonjour\" :\n• Découplage strict ESM entre modules backend (/api/v2/*) et ponts UI.\n• Calibration TUI maintenue à 76 colonnes (desktop) / 48 colonnes (mobile).\nDÉCISION : Isoler la logique métier de \"bonjour\" dans un module dédié relié à /cms.",
+    "decisions": [
+      "Isoler la logique métier de \"bonjour\" dans un module dédié relié à /cms."
+    ],
+    "timestamp": "2026-12-13T12:36:16.744Z"
+  }
+]

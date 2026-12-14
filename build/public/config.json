@@ -1,0 +1,60 @@
+{
+  "os": {
+    "name": "Gemini OS v1.0",
+    "workspace": "Workspace 1",
+    "workflow": "Market Analytics & Campaign Synthesis",
+    "user": {
+      "role": "Lead Architect",
+      "engine": "Gemini 2.5 Pro Active",
+      "avatarInitials": "LA"
+    }
+  },
+  "contextFiles": [
+    {
+      "id": "file-csv-1",
+      "name": "q4_sales_report.csv",
+      "type": "CSV Dataset",
+      "tokens": 14200,
+      "icon": "file-spreadsheet",
+      "active": true
+    },
+    {
+      "id": "file-json-2",
+      "name": "social_feed_dump.json",
+      "type": "JSON Stream",
+      "tokens": 11800,
+      "icon": "file-json",
+      "active": true
+    },
+    {
+      "id": "file-img-3",
+      "name": "brand_assets.png",
+      "type": "Vision Vector",
+      "tokens": 6000,
+      "icon": "image",
+      "active": true
+    }
+  ],
+  "initialPrompt": "Analyze Q4 campaign performance across social channels, model revenue trajectory, and generate a live React KPI dashboard.",
+  "initialCode": {
+    "filename": "CampaignPerformance.tsx",
+    "source": "import React from 'react';\nimport { useTelemetry } from '@gemini-os/core';\n\nexport function CampaignPerformance() {\n  const { revenue, conversion } = useTelemetry('q4_sales_report.csv');\n  return (\n    <div className=\"os-widget-grid\">\n      <MetricTile label=\"Q4 Revenue\" value={revenue} delta=\"+24%\" />\n      <MetricTile label=\"Conversion\" value={conversion} delta=\"+0.6%\" />\n    </div>\n  );\n}"
+  },
+  "initialDashboard": {
+    "kpis": {
+      "revenue": "$14.2M",
+      "revenueDelta": "+24%",
+      "engagement": "89.4k",
+      "conversion": "3.8%"
+    },
+    "growthLabels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"],
+    "growthTrend": [38, 45, 52, 61, 69, 78, 88],
+    "sentimentLabels": ["Sun", "Aug", "Sep"],
+    "sentimentReach": [64, 78, 91],
+    "socialHub": [
+      { "channel": "X / TechPulse", "score": "+84%", "trend": [40, 55, 60, 78, 84] },
+      { "channel": "LinkedIn B2B", "score": "+91%", "trend": [60, 68, 75, 86, 91] },
+      { "channel": "Discord Dev", "score": "+76%", "trend": [50, 52, 65, 70, 76] }
+    ]
+  }
+}

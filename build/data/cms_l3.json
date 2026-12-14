@@ -1,0 +1,122 @@
+[
+  {
+    "id": "L3-PRJ-01",
+    "key": "project.workspace",
+    "value": "gemini-os-v1.1 (/Volumes/devOps/projets/gemini-os)",
+    "tier": "L3_PROFILE",
+    "hits": 4,
+    "pinned": true,
+    "baseScore": 0.94,
+    "createdAt": 1797072929631,
+    "updatedAt": 1797075136196,
+    "source": "architecture_v1.1"
+  },
+  {
+    "id": "L3-03-45",
+    "key": "decision.chatroom.1797073615823",
+    "value": "Archiver la synthèse de session dans L2_PROJECT",
+    "tier": "L3_PROFILE",
+    "hits": 1,
+    "pinned": true,
+    "baseScore": 0.94,
+    "createdAt": 1797073615829,
+    "updatedAt": 1797075136196,
+    "source": "chatroom_fallback"
+  },
+  {
+    "id": "L3-04-60",
+    "key": "decision.chatroom.1797073621900",
+    "value": "Archiver la synthèse de session dans L2_PROJECT",
+    "tier": "L3_PROFILE",
+    "hits": 1,
+    "pinned": true,
+    "baseScore": 0.94,
+    "createdAt": 1797073621903,
+    "updatedAt": 1797075136196,
+    "source": "chatroom_fallback"
+  },
+  {
+    "id": "L3-05-43",
+    "key": "decision.chatroom.1797073627223",
+    "value": "Archiver la synthèse de session dans L2_PROJECT",
+    "tier": "L3_PROFILE",
+    "hits": 1,
+    "pinned": true,
+    "baseScore": 0.94,
+    "createdAt": 1797073627227,
+    "updatedAt": 1797075136196,
+    "source": "chatroom_fallback"
+  },
+  {
+    "id": "L3-06-80",
+    "key": "decision.chatroom.1797073629542",
+    "value": "Archiver la synthèse de session dans L2_PROJECT",
+    "tier": "L3_PROFILE",
+    "hits": 1,
+    "pinned": true,
+    "baseScore": 0.94,
+    "createdAt": 1797073629544,
+    "updatedAt": 1797075136196,
+    "source": "chatroom_fallback"
+  },
+  {
+    "id": "L3-DEC-13-88",
+    "key": "decision.architecte.architecte",
+    "value": "Isoler la logique métier de \"test\" dans un module dédié relié à /cms.",
+    "tier": "L3_PROFILE",
+    "hits": 12,
+    "pinned": true,
+    "baseScore": 0.94,
+    "createdAt": 1797074505385,
+    "updatedAt": 1797075136196,
+    "source": "multi_agent_room"
+  },
+  {
+    "id": "L3-DEC-14-42",
+    "key": "decision.analyste_rup.analyste_rup",
+    "value": "Indexer le calcul budgétaire de \"test\" sur le cycle RUP de 28 jours.",
+    "tier": "L3_PROFILE",
+    "hits": 12,
+    "pinned": true,
+    "baseScore": 0.94,
+    "createdAt": 1797074505419,
+    "updatedAt": 1797075136196,
+    "source": "multi_agent_room"
+  },
+  {
+    "id": "L3-INV-01",
+    "key": "profile.identity",
+    "value": "ia-local@gemini-os | Architecte IA & Ingenierie Civique",
+    "tier": "L3_PROFILE",
+    "hits": 12,
+    "pinned": true,
+    "baseScore": 0.99,
+    "createdAt": 1797072929633,
+    "updatedAt": 1797072929633,
+    "source": "profile_invariant"
+  },
+  {
+    "id": "L3-INV-02",
+    "key": "profile.tui_calibration",
+    "value": "Desktop 76 cols / Mobile Termux 48 cols (no double-width emoji borders)",
+    "tier": "L3_PROFILE",
+    "hits": 10,
+    "pinned": true,
+    "baseScore": 0.97,
+    "createdAt": 1797072929633,
+    "updatedAt": 1797072929633,
+    "source": "tui_spec"
+  },
+  {
+    "id": "L3-INV-03",
+    "key": "profile.audio_ref",
+    "value": "Frequence de reference 432 Hz | Groq LPU llama-3.1-8b-instant",
+    "tier": "L3_PROFILE",
+    "hits": 8,
+    "pinned": true,
+    "baseScore": 0.95,
+    "createdAt": 1797072929633,
+    "updatedAt": 1797072929633,
+    "source": "env_invariant"
+  }
+]

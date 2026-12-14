@@ -19,6 +19,7 @@
       "key": "latest_milestone",
       "value": "v3.5 avec génération d'animation 3D corrigée",
       "confidence": 0.95,
+      "surprise": 0.1,
       "decay_rate": 0.08,
       "hits": 4,
       "pinned": false,

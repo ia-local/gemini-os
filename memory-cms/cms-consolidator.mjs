@@ -23,6 +23,39 @@ function retentionScore(entry) {
   if (entry.pinned) return Infinity;
   return entry.confidence * (1 + Math.log1p(entry.hits)) * (1 - entry.decay_rate);
 }
+export function computeSurprise({ prevValue, newValue, auditFailed = false }) {
+  if (auditFailed) return 1.0;
+  if (prevValue === undefined || prevValue === null || prevValue === newValue) {
+    return 0.05;
+  }
+  const a = String(prevValue);
+  const b = String(newValue);
+  const maxLen = Math.max(a.length, b.length, 1);
+  let commonPrefix = 0;
+  while (commonPrefix < Math.min(a.length, b.length) && a[commonPrefix] === b[commonPrefix]) {
+    commonPrefix += 1;
+  }
+  const diffRatio = 1 - commonPrefix / maxLen;
+  return Number(Math.min(1.0, Math.max(0.05, diffRatio)).toFixed(4));
+}
+
+export function effectiveDecay(entry, { alphaH = 0.15, alphaS = 0.20, minD = 0.01, maxD = 0.90 } = {}) {
+  const base = Number(entry.decay_rate ?? 0.25);
+  const hits = Math.max(0, Number(entry.hits ?? 0));
+  const surprise = Math.min(1.0, Math.max(0.0, Number(entry.surprise ?? 0.1)));
+  const raw = base * Math.exp(-alphaH * Math.log1p(hits)) + alphaS * surprise;
+  return Number(Math.min(maxD, Math.max(minD, raw)).toFixed(4));
+}
+
+export function retentionScore(entry) {
+  if (entry.pinned) return Infinity;
+  const conf = Number(entry.confidence ?? 0.8);
+  const hits = Math.max(0, Number(entry.hits ?? 0));
+  const surprise = Math.min(1.0, Math.max(0.0, Number(entry.surprise ?? 0.1)));
+  const dEff = effectiveDecay(entry);
+  const score = conf * (1 + Math.log1p(hits)) * (1 + 0.5 * surprise) * (1 - dEff);
+  return Number(score.toFixed(4));
+}
 
 export async function consolidateMemory({ promoteToL2Hits = 3, promoteToL3Hits = 8 } = {}) {
   const l1 = await readJson('l1-session.json');

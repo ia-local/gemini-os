@@ -1,0 +1,26 @@
+[
+  {
+    "id": "L2-DEC-02-76",
+    "key": "decision.architecte.architecte",
+    "value": "Isoler la logique métier de \"bonjour\" dans un module dédié relié à /cms.",
+    "tier": "L2_PROJECT",
+    "hits": 3,
+    "pinned": true,
+    "baseScore": 0.88,
+    "createdAt": 1797165376741,
+    "updatedAt": 1797165376741,
+    "source": "multi_agent_room"
+  },
+  {
+    "id": "L2-PRJ-02",
+    "key": "project.registry",
+    "value": "cmd.json v2.6.12 (97 commandes / 7 categories)",
+    "tier": "L2_PROJECT",
+    "hits": 3,
+    "pinned": false,
+    "baseScore": 0.79,
+    "createdAt": 1797072929631,
+    "updatedAt": 1797072929631,
+    "source": "cmd_sync"
+  }
+]

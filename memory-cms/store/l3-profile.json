@@ -18,6 +18,7 @@
       "value": "HTML5/CSS3/JS autonome ou modulaire avec jsDelivr CDN",
       "confidence": 1.0,
       "decay_rate": 0.01,
+      "surprise": 0.1,
       "hits": 12,
       "pinned": true,
       "updated_at": "2026-11-28T10:00:00+01:00"

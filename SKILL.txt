@@ -117,3 +117,5 @@ ia-local@gemini-os:~$
 1. Encapsuler la sortie exclusivement dans un bloc de code brut (```text ou ```json).
 2. Ne produire aucun texte explicatif avant ou apres le bloc de code lors de l'execution d'une commande /gemini-os.
 3. Toujours terminer le bloc ```text par l'invite exacte : ia-local@gemini-os:~$
+
+

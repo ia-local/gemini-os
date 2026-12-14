@@ -1,0 +1,54 @@
+{
+  "sessionId": "ROOM-1797166346866",
+  "startedAt": "2026-12-13T12:52:26.866Z",
+  "updatedAt": "2026-12-13T13:04:37.606Z",
+  "activeRoles": [
+    "analyste_rup",
+    "redacteur"
+  ],
+  "messages": [
+    {
+      "id": "MSG-WELCOME-1797166346866",
+      "senderId": "redacteur",
+      "senderName": "Rédacteur & Synthèse",
+      "handle": "@redacteur",
+      "badge": "EDIT",
+      "accent": "#a78bfa",
+      "engine": "groq-lpu",
+      "content": "Session prête avec Rédacteur & Synthèse (@redacteur) — Moteur Groq LPU connecté.",
+      "timestamp": "2026-12-13T12:52:26.866Z"
+    },
+    {
+      "id": "MSG-USR-1797167076409",
+      "senderId": "user",
+      "senderName": "ia-local",
+      "handle": "@ia-local",
+      "badge": "USER",
+      "accent": "#e2e8f0",
+      "content": "test",
+      "timestamp": "2026-12-13T13:04:36.409Z"
+    },
+    {
+      "id": "MSG-AGT-1797167077207-analyste_rup",
+      "senderId": "analyste_rup",
+      "senderName": "Analyste RUP & CVNU",
+      "handle": "@analyste_rup",
+      "badge": "CVNU",
+      "accent": "#10b981",
+      "engine": "groq-lpu",
+      "content": "Bonjour.\n\nEn tant qu’Analyste RUP & CVNU, je suis prêt à vous accompagner dans l’analyse de vos projets, de votre fiscalité ou de l’impact de l’économie circulaire sous le régime du Revenu Universel Progressif.\n\nVeuillez préciser votre demande. Par exemple :\n*   Souhaitez-vous une simulation de revenu ou d’imposition selon le barème RUP (750€ à 7500€ sur 28 jours) ?\n*   Avez-vous besoin d’une analyse d’impact pour une entreprise soumise à la Taxe IA (6.8%-10%) ?\n*   Désirez-vous une étude sur l’intégration de la Circularité de Valeur Numérique Universelle (CVNU) dans un modèle économique spécifique ?\n\nJe suis à votre écoute pour rédiger une analyse complète, structurée et chiffrée.",
+      "timestamp": "2026-12-13T13:04:37.207Z"
+    },
+    {
+      "id": "MSG-AGT-1797167077605-redacteur",
+      "senderId": "redacteur",
+      "senderName": "Rédacteur & Synthèse",
+      "handle": "@redacteur",
+      "badge": "EDIT",
+      "accent": "#a78bfa",
+      "engine": "groq-lpu",
+      "content": "Bonjour ! Je suis prêt à vous assister.\n\nEn tant que rédacteur de Gemini-OS, je peux créer pour vous des articles, des essais, des synthèses ou des scripts complets, structurés et documentés. N'hésitez pas à me préciser :\n\n1.  **Le sujet** de votre texte.\n2.  **Le ton** souhaité (informatif, persuasif, narratif, technique, etc.).\n3.  **La longueur** approximative (nombre de mots ou pages).\n4.  **Les contraintes spécifiques** (public cible, points clés à aborder, style de citation, etc.).\n\nJ'attends votre instruction pour commencer la rédaction.",
+      "timestamp": "2026-12-13T13:04:37.605Z"
+    }
+  ]
+}

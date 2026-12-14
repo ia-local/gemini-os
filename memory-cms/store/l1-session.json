@@ -11,6 +11,7 @@
       "key": "current_focus",
       "value": "Architecture mémoire CMS Node.js + JSON",
       "confidence": 0.9,
+      "surprise": 0.1,
       "decay_rate": 0.35,
       "hits": 2,
       "pinned": false,
